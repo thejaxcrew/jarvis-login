@@ -483,16 +483,14 @@
                     throw new Error(data.error || 'Login failed');
                 }
                 
-            // Store JWT
-            localStorage.setItem('jarvis_token', data.token);
+        // Store JWT
+localStorage.setItem('jarvis_token', data.token);
 
-            btn.textContent = 'Success!';
-            btn.style.background = '#22c55e';
+btn.textContent = 'Success!';
+btn.style.background = '#22c55e';
 
-            setTimeout(() => {
-                // Redirect to your J.A.R.V.I.S. Command Center
-                // Change this URL to wherever your actual dashboard lives
-                window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
+setTimeout(function() {
+    window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
 }, 800);
 
 
