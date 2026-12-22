@@ -483,26 +483,19 @@
                     throw new Error(data.error || 'Login failed');
                 }
                 
-                // Store JWT
-                localStorage.setItem('jarvis_token', data.token);
-                
-                btn.textContent = 'Success!';
-                btn.style.background = '#22c55e';
-                
-                setTimeout(() => {
-                    alert(`Login successful!\n\nWelcome back, ${data.user.email}\n\n(Token saved to localStorage)`);
-                    // In production: window.location.href = '/dashboard';
-                    
-                    // Reset form
-                    btn.textContent = originalText;
-                    btn.style.background = '';
-                    btn.disabled = false;
-                    document.getElementById('login-form').reset();
-                    document.getElementById('turnstile-success').classList.add('hidden');
-                    turnstileToken = null;
-                    if (window.turnstile) window.turnstile.reset();
-                }, 800);
-                
+            // Store JWT
+            localStorage.setItem('jarvis_token', data.token);
+
+            btn.textContent = 'Success!';
+            btn.style.background = '#22c55e';
+
+            setTimeout(() => {
+                // Redirect to your J.A.R.V.I.S. Command Center
+                // Change this URL to wherever your actual dashboard lives
+                window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
+}, 800);
+
+
             } catch (err) {
                 alert('Login failed: ' + err.message);
                 btn.textContent = originalText;
