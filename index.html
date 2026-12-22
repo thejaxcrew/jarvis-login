@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. — Sign in</title>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=SF+Pro+Display:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --bg: #0a0a0a;
+            --card: #161616;
+            --input: #1f1f1f;
+            --border: #2a2a2a;
+            --text: #ededed;
+            --text-muted: #a1a1a1;
+            --blue: #0066ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 380px;
+            padding: 32px 28px;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        
+        .logo-text {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: -0.015em;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            letter-spacing: 0.01em;
+        }
+        
+        input {
+            width: 100%;
+            background: var(--input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+        
+        input:focus {
+            border-color: #3a3a3a;
+        }
+        
+        .password-wrapper {
+            position: relative;
+        }
+        
+        .show-btn {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        
+        .turnstile-container {
+            margin: 20px 0;
+            min-height: 70px;
+        }
+        
+        .cf-turnstile {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .success-banner {
+            background: #0f2a1f;
+            border: 1px solid #1a3d2e;
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        
+        .success-banner .check {
+            width: 18px;
+            height: 18px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #0a0a0a;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 13px 20px;
+            border-radius: 9999px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: none;
+            margin-top: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #0052cc;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        
+        .btn-secondary:hover {
+            background: #1f1f1f;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 100%;
+            height: 1px;
+            background: var(--border);
+        }
+        
+        .link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            transition: color 0.1s;
+        }
+        
+        .link:hover {
+            color: var(--text);
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 24px;
+            font-size: 11px;
+        }
+        
+        .feedback {
+            text-align: center;
+            margin-top: 16px;
+        }
+        
+        .tab-bar {
+            display: flex;
+            background: #1a1a1a;
+            border-radius: 9999px;
+            padding: 3px;
+            margin-bottom: 24px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 8px 16px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .tab.active {
+            background: #2a2a2a;
+            color: white;
+        }
+        
+        .code-inputs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin: 24px 0;
+        }
+        
+        .code-inputs input {
+            width: 42px;
+            height: 48px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            padding: 0;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login View -->
+    <div id="login-view" class="card">
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+            <div class="logo-icon">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer ring -->
+                    <circle cx="28" cy="28" r="26" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                    <!-- Middle ring -->
+                    <circle cx="28" cy="28" r="19" stroke="#00d4ff" stroke-width="2"/>
+                    <!-- Inner ring -->
+                    <circle cx="28" cy="28" r="11" stroke="#00d4ff" stroke-width="1.5" opacity="0.7"/>
+                    <!-- Center dot with glow -->
+                    <circle cx="28" cy="28" r="4.5" fill="#00d4ff"/>
+                    <circle cx="28" cy="28" r="4.5" fill="#00d4ff" filter="url(#glow)"/>
+                    <defs>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+        
+        <h1>Sign in to J.A.R.V.I.S.</h1>
+        
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email" placeholder="you@company.com" required value="tony@stark-industries.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="••••••••••••" required value="demo-pass-123">
+                    <button type="button" class="show-btn" onclick="togglePassword()">Show</button>
+                </div>
+            </div>
+            
+            <!-- Cloudflare Turnstile -->
+            <div class="turnstile-container">
+                <div id="turnstile-widget" class="cf-turnstile"></div>
+            </div>
+            
+            <div id="turnstile-success" class="success-banner hidden">
+                <div class="check">✓</div>
+                <span style="font-size:13px; font-weight:500;">Success!</span>
+                <div style="margin-left:auto; display:flex; align-items:center; gap:4px;">
+                    <span style="font-size:10px; color:#666;">Protected by</span>
+                    <span style="font-weight:600; font-size:11px;">Cloudflare</span>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Continue</button>
+            
+            <button type="button" class="btn btn-secondary" onclick="showPasskeyFlow()">
+                Sign in with passkey
+            </button>
+        </form>
+        
+        <div class="footer-links">
+            <a href="#" class="link">Privacy</a>
+            <a href="#" class="link">Terms</a>
+        </div>
+        
+        <div class="feedback">
+            <a href="#" class="link">Send feedback or report a bug</a>
+            <span style="margin: 0 6px; color:#333;">·</span>
+            <a href="#" onclick="showProductionModal(); return false;" class="link" style="color:#666;">Production setup</a>
+        </div>
+    </div>
+    
+    <!-- Passkey / Authenticator View -->
+    <div id="passkey-view" class="card hidden">
+        <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+            <div class="logo-icon">
+                <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Outer ring -->
+                    <circle cx="28" cy="28" r="26" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+                    <!-- Middle ring -->
+                    <circle cx="28" cy="28" r="19" stroke="#00d4ff" stroke-width="2"/>
+                    <!-- Inner ring -->
+                    <circle cx="28" cy="28" r="11" stroke="#00d4ff" stroke-width="1.5" opacity="0.7"/>
+                    <!-- Center dot with glow -->
+                    <circle cx="28" cy="28" r="4.5" fill="#00d4ff"/>
+                    <circle cx="28" cy="28" r="4.5" fill="#00d4ff" filter="url(#glow)"/>
+                    <defs>
+                        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                </svg>
+            </div>
+        </div>
+        
+        <h1>Sign in to J.A.R.V.I.S.</h1>
+        
+        <div class="tab-bar">
+            <div class="tab active" id="tab-passkey" onclick="switchTab('passkey')">Passkey</div>
+            <div class="tab" id="tab-auth" onclick="switchTab('auth')">Authenticator</div>
+        </div>
+        
+        <div id="passkey-content">
+            <p style="font-size:13px; color:#888; text-align:center; margin-bottom:20px;">
+                Use your device passkey to sign in securely.
+            </p>
+            
+            <button class="btn btn-primary" onclick="authenticateWithPasskey()">
+                Authenticate with Passkey
+            </button>
+            
+            <div style="margin-top:16px; text-align:center;">
+                <button class="btn btn-secondary" onclick="backToLogin()">Back to password</button>
+            </div>
+        </div>
+        
+        <div id="auth-content" class="hidden">
+            <label style="text-align:center; display:block; margin-bottom:12px;">6-DIGIT CODE</label>
+            
+            <div class="code-inputs">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 0)">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 1)">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 2)">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 3)">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 4)">
+                <input type="text" maxlength="1" class="code-digit" oninput="handleCodeInput(this, 5)">
+            </div>
+            
+            <button class="btn btn-primary" onclick="verifyCode()">Verify code</button>
+            
+            <div style="margin-top:16px; text-align:center;">
+                <button class="btn btn-secondary" onclick="backToLogin()">Back to password</button>
+            </div>
+        </div>
+        
+        <div class="feedback" style="margin-top:24px;">
+            <a href="#" class="link">Send feedback or report a bug</a>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // J.A.R.V.I.S. AUTH — PRODUCTION CONFIG
+        // ============================================
+        const API_BASE = "http://localhost:4000";
+        const TURNSTILE_SITEKEY = "1x00000000000000000000AA"; // ← REPLACE with your real Cloudflare Turnstile sitekey
+
+        // Backend integration notes:
+        // 1. On form submit, send { email, password, turnstileToken } to your /api/auth/login endpoint
+        // 2. Verify the turnstileToken server-side with Cloudflare: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+        // 3. For passkeys: Implement WebAuthn registration + assertion on your backend (store credential IDs + public keys)
+        // 4. Recommended libraries: @simplewebauthn/server (Node) or py_webauthn (Python)
+        // ============================================
+        let turnstileToken = null;
+        
+        function onTurnstileSuccess(token) {
+            turnstileToken = token;
+            document.getElementById('turnstile-success').classList.remove('hidden');
+            // In production you would send token to your backend for verification
+        }
+        
+        function onTurnstileExpired() {
+            turnstileToken = null;
+            document.getElementById('turnstile-success').classList.add('hidden');
+        }
+        
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const btn = event.currentTarget;
+            if (input.type === 'password') {
+                input.type = 'text';
+            } else {
+                input.type = 'password';
+            }
+        }
+        
+        async function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!turnstileToken) {
+                alert('Please complete the Cloudflare Turnstile challenge first.');
+                return;
+            }
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.textContent;
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+            
+            try {
+                const res = await fetch(`${API_BASE}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password, turnstileToken })
+                });
+                
+                const data = await res.json();
+                
+                if (!res.ok) {
+                    throw new Error(data.error || 'Login failed');
+                }
+                
+                // Store JWT
+                localStorage.setItem('jarvis_token', data.token);
+                
+                btn.textContent = 'Success!';
+                btn.style.background = '#22c55e';
+                
+                setTimeout(() => {
+                    alert(`Login successful!\n\nWelcome back, ${data.user.email}\n\n(Token saved to localStorage)`);
+                    // In production: window.location.href = '/dashboard';
+                    
+                    // Reset form
+                    btn.textContent = originalText;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    document.getElementById('login-form').reset();
+                    document.getElementById('turnstile-success').classList.add('hidden');
+                    turnstileToken = null;
+                    if (window.turnstile) window.turnstile.reset();
+                }, 800);
+                
+            } catch (err) {
+                alert('Login failed: ' + err.message);
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        function showPasskeyFlow() {
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('passkey-view').classList.remove('hidden');
+            switchTab('passkey');
+        }
+        
+        function backToLogin() {
+            document.getElementById('passkey-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+        }
+        
+        function switchTab(tab) {
+            const passkeyTab = document.getElementById('tab-passkey');
+            const authTab = document.getElementById('tab-auth');
+            const passkeyContent = document.getElementById('passkey-content');
+            const authContent = document.getElementById('auth-content');
+            
+            if (tab === 'passkey') {
+                passkeyTab.classList.add('active');
+                authTab.classList.remove('active');
+                passkeyContent.classList.remove('hidden');
+                authContent.classList.add('hidden');
+            } else {
+                authTab.classList.add('active');
+                passkeyTab.classList.remove('active');
+                authContent.classList.remove('hidden');
+                passkeyContent.classList.add('hidden');
+            }
+        }
+        
+        // WebAuthn Passkey Authentication (calls real backend)
+        async function authenticateWithPasskey() {
+            try {
+                if (!window.PublicKeyCredential) {
+                    alert('Passkeys are not supported in this browser.');
+                    return;
+                }
+                
+                // 1. Get authentication options from backend
+                const optionsRes = await fetch(`${API_BASE}/api/auth/passkey/auth-options`, {
+                    method: 'POST'
+                });
+                const options = await optionsRes.json();
+                
+                // 2. Trigger browser WebAuthn prompt
+                const credential = await navigator.credentials.get({
+                    publicKey: {
+                        ...options,
+                        challenge: new Uint8Array(options.challenge),
+                        allowCredentials: options.allowCredentials?.map(cred => ({
+                            ...cred,
+                            id: new Uint8Array(cred.id)
+                        }))
+                    }
+                });
+                
+                // 3. Send credential to backend for verification
+                const verifyRes = await fetch(`${API_BASE}/api/auth/passkey/auth-verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ response: credential })
+                });
+                
+                const verifyData = await verifyRes.json();
+                
+                if (verifyData.verified) {
+                    alert('✅ Passkey authentication successful!\n\nWelcome back to J.A.R.V.I.S.');
+                    document.getElementById('passkey-view').classList.add('hidden');
+                    document.getElementById('login-view').classList.remove('hidden');
+                } else {
+                    alert('Passkey verification failed.');
+                }
+                
+            } catch (err) {
+                console.error(err);
+                alert('Passkey authentication failed or was cancelled: ' + err.message);
+            }
+        }
+        
+        // 6-digit code handler (Authenticator tab)
+        function handleCodeInput(input, index) {
+            if (input.value.length === 1 && index < 5) {
+                const next = input.parentElement.children[index + 1];
+                next.focus();
+            }
+            
+            // Auto-submit when all filled
+            const allFilled = Array.from(input.parentElement.children).every(i => i.value.length === 1);
+            if (allFilled) {
+                setTimeout(() => verifyCode(), 300);
+            }
+        }
+        
+        function verifyCode() {
+            const inputs = document.querySelectorAll('#auth-content .code-digit');
+            const code = Array.from(inputs).map(i => i.value).join('');
+            
+            if (code.length !== 6) {
+                alert('Please enter all 6 digits.');
+                return;
+            }
+            
+            // Demo: any 6 digits works
+            const btns = document.querySelectorAll('#passkey-view .btn');
+            btns.forEach(b => b.disabled = true);
+            
+            setTimeout(() => {
+                alert(`✅ Code verified successfully!\n\nCode: ${code}\n\nSigned into J.A.R.V.I.S.`);
+                document.getElementById('passkey-view').classList.add('hidden');
+                document.getElementById('login-view').classList.remove('hidden');
+                // reset inputs
+                inputs.forEach(i => i.value = '');
+                btns.forEach(b => b.disabled = false);
+            }, 800);
+        }
+        
+        // Keyboard support for code inputs
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && e.target.classList.contains('code-digit')) {
+                if (!e.target.value && e.target.previousElementSibling) {
+                    e.target.previousElementSibling.focus();
+                }
+            }
+        });
+        
+        // Optional: Pre-fill a successful Turnstile state for demo (remove in prod)
+        window.addEventListener('load', () => {
+            // Render Turnstile using the production config key
+            if (window.turnstile) {
+                window.turnstile.render('#turnstile-widget', {
+                    sitekey: TURNSTILE_SITEKEY,
+                    theme: 'dark',
+                    callback: onTurnstileSuccess,
+                    'expired-callback': onTurnstileExpired
+                });
+            }
+            
+            console.log('%c[J.A.R.V.I.S.] Auth interface ready. Turnstile key is set to: ' + TURNSTILE_SITEKEY, 'color:#555');
+        });
+        
+        // Expose for console testing if needed
+        window.JARVIS_AUTH = { simulatePasskeySuccess, verifyCode };
+
+        // Production modal
+        function showProductionModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999;';
+            modal.innerHTML = `
+                <div style="background:#161616;border:1px solid #2a2a2a;border-radius:12px;max-width:460px;width:90%;padding:28px 26px;color:#ededed;font-size:14px;">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+                        <div style="font-weight:600;font-size:15px;">Production Setup</div>
+                        <button onclick="this.closest('[style*=\'position:fixed\']').remove()" style="background:none;border:none;color:#666;font-size:20px;cursor:pointer;">×</button>
+                    </div>
+                    
+                    <div style="line-height:1.5;color:#aaa;">
+                        <strong style="color:#ededed;">1. Turnstile Sitekey</strong><br>
+                        Edit the <code style="background:#1f1f1f;padding:1px 5px;border-radius:3px;">TURNSTILE_SITEKEY</code> constant at the top of the &lt;script&gt; tag.<br><br>
+                        
+                        <strong style="color:#ededed;">2. Backend Verification</strong><br>
+                        • POST form data + <code>turnstileToken</code> to <code>/api/auth/login</code><br>
+                        • Verify token server-side: <a href="https://developers.cloudflare.com/turnstile/get-started/server-side-validation/" target="_blank" style="color:#0066ff;">Cloudflare docs</a><br><br>
+                        
+                        <strong style="color:#ededed;">3. Passkeys (WebAuthn)</strong><br>
+                        Implement registration + assertion endpoints.<br>
+                        Recommended: <code>@simplewebauthn/server</code> (Node) or <code>py_webauthn</code> (Python).<br><br>
+                        
+                        <strong style="color:#ededed;">4. Security</strong><br>
+                        • Run this page over HTTPS only<br>
+                        • Store WebAuthn credentials securely (public key + credential ID)
+                    </div>
+                    
+                    <div style="margin-top:20px;text-align:right;">
+                        <button onclick="this.closest('[style*=\'position:fixed\']').remove()" 
+                                style="background:#222;border:1px solid #333;color:#aaa;padding:8px 16px;border-radius:6px;cursor:pointer;">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+    </script>
+</body>
+</html>
