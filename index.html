@@ -481,6 +481,7 @@ async function handleLogin(e) {
         
         const data = await res.json();
         
+alert('Success path reached - about to redirect');
         if (!res.ok) {
             throw new Error(data.error || 'Login failed');
         }
