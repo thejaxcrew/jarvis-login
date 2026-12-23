@@ -466,9 +466,11 @@ async function handleLogin(e) {
     }
     
     const btn = e.target.querySelector('button[type="submit"]');
-    const originalText = btn.textContent;
-    btn.textContent = 'Signing in...';
-    btn.disabled = true;
+    const originalText = btn ? btn.textContent : '';
+    if (btn) {
+        btn.textContent = 'Signing in...';
+        btn.disabled = true;
+    }
     
     try {
         const res = await fetch(`${API_BASE}/api/auth/login`, {
@@ -485,8 +487,10 @@ async function handleLogin(e) {
         
         localStorage.setItem('jarvis_token', data.token);
         
-        btn.textContent = 'Success!';
-        btn.style.background = '#22c55e';
+        if (btn) {
+            btn.textContent = 'Success!';
+            btn.style.background = '#22c55e';
+        }
         
         setTimeout(function() {
             window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
@@ -494,8 +498,10 @@ async function handleLogin(e) {
         
     } catch (err) {
         alert('Login failed: ' + err.message);
-        btn.textContent = originalText;
-        btn.disabled = false;
+        if (btn) {
+            btn.textContent = originalText;
+            btn.disabled = false;
+        }
     }
 }
                 
