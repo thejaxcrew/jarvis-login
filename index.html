@@ -126,6 +126,7 @@
                 </div>
                 <button type="submit" class="btn">SIGN IN</button>
                 <button type="button" class="btn" onclick="showPasskeyFlow()" style="background:transparent; border:1px solid #00d4ff;">SIGN IN WITH PASSKEY</button>
+                <button type="button" class="btn" onclick="registerPasskey()" style="background:transparent; border:1px solid #00d4ff;">REGISTER PASSKEY</button>
             </form>
         </div>
     </div>
@@ -158,8 +159,57 @@
                 alert('Login failed: ' + err.message);
             }
         }
-        function showPasskeyFlow() {
-            alert("Passkey flow goes here");
+        async function webAuthn() {
+            return import('https://cdn.jsdelivr.net/npm/@simplewebauthn/browser@13.1.0/+esm');
+        }
+        async function showPasskeyFlow() {
+            try {
+                const { startAuthentication } = await webAuthn();
+                const optRes = await fetch(`${API_BASE}/api/auth/passkey/auth-options`, { method: 'POST' });
+                const options = await optRes.json();
+                if (!optRes.ok) throw new Error(options.error || 'Could not start passkey sign-in');
+                const assertion = await startAuthentication({ optionsJSON: options });
+                const verifyRes = await fetch(`${API_BASE}/api/auth/passkey/auth-verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ response: assertion })
+                });
+                const data = await verifyRes.json();
+                if (!verifyRes.ok) throw new Error(data.error || 'Passkey sign-in failed');
+                localStorage.setItem('jarvis_token', data.token);
+                window.location.href = 'https://jarvisdash.thejaxcrew.com';
+            } catch (err) {
+                alert('Passkey sign-in failed: ' + err.message);
+            }
+        }
+        async function registerPasskey() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (!email || !password) {
+                alert('Enter your email and password first, then register the passkey.');
+                return;
+            }
+            try {
+                const { startRegistration } = await webAuthn();
+                const optRes = await fetch(`${API_BASE}/api/auth/passkey/register-options`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const options = await optRes.json();
+                if (!optRes.ok) throw new Error(options.error || 'Could not start passkey registration');
+                const registration = await startRegistration({ optionsJSON: options });
+                const verifyRes = await fetch(`${API_BASE}/api/auth/passkey/register-verify`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, response: registration })
+                });
+                const data = await verifyRes.json();
+                if (!verifyRes.ok) throw new Error(data.error || 'Passkey registration failed');
+                alert('Passkey registered. You can sign in with it now.');
+            } catch (err) {
+                alert('Passkey registration failed: ' + err.message);
+            }
         }
         window.addEventListener('load', () => {
             if (window.turnstile) {
