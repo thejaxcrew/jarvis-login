@@ -502,9 +502,6 @@ async function handleLogin(e) {
         // Store JWT
 localStorage.setItem('jarvis_token', data.token);
 
-btn.textContent = 'Success!';
-btn.style.background = '#22c55e';
-
 setTimeout(function() {
     window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
 }, 800);
