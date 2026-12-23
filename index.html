@@ -454,34 +454,50 @@
             }
         }
         
-        async function handleLogin(e) {
-            e.preventDefault();
-            
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            
-            if (!turnstileToken) {
-                alert('Please complete the Cloudflare Turnstile challenge first.');
-                return;
-            }
-            
-            const btn = e.target.querySelector('button[type="submit"]');
-            const originalText = btn.textContent;
-            btn.textContent = 'Signing in...';
-            btn.disabled = true;
-            
-            try {
-                const res = await fetch(`${API_BASE}/api/auth/login`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, password, turnstileToken })
-                });
-                
-                const data = await res.json();
-                
-                if (!res.ok) {
-                    throw new Error(data.error || 'Login failed');
-                }
+async function handleLogin(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    if (!turnstileToken) {
+        alert('Please complete the Cloudflare Turnstile challenge first.');
+        return;
+    }
+    
+    const btn = e.target.querySelector('button[type="submit"]');
+    const originalText = btn.textContent;
+    btn.textContent = 'Signing in...';
+    btn.disabled = true;
+    
+    try {
+        const res = await fetch(`${API_BASE}/api/auth/login`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password, turnstileToken })
+        });
+        
+        const data = await res.json();
+        
+        if (!res.ok) {
+            throw new Error(data.error || 'Login failed');
+        }
+        
+        localStorage.setItem('jarvis_token', data.token);
+        
+        btn.textContent = 'Success!';
+        btn.style.background = '#22c55e';
+        
+        setTimeout(function() {
+            window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
+        }, 800);
+        
+    } catch (err) {
+        alert('Login failed: ' + err.message);
+        btn.textContent = originalText;
+        btn.disabled = false;
+    }
+}
                 
         // Store JWT
 localStorage.setItem('jarvis_token', data.token);
