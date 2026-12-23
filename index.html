@@ -453,9 +453,12 @@
                 input.type = 'password';
             }
         function handleLoginClick() {
-            const fakeEvent = { preventDefault: function(){}, target: document.getElementById('login-form') };
+            const fakeEvent = {
+            preventDefault: function() {},
+            target: document.getElementById('login-form')
+        };
             handleLogin(fakeEvent);
-       }
+        }
     
     }
         
