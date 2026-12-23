@@ -503,22 +503,8 @@ async function handleLogin(e) {
             btn.disabled = false;
         }
     }
-}
-                
-        // Store JWT
-localStorage.setItem('jarvis_token', data.token);
+}                
 
-setTimeout(function() {
-    window.location.href = "https://jarvis.thejaxcrew.com/dashboard";
-}, 800);
-
-
-            } catch (err) {
-                alert('Login failed: ' + err.message);
-                btn.textContent = originalText;
-                btn.disabled = false;
-            }
-        }
         
         function showPasskeyFlow() {
             document.getElementById('login-view').classList.add('hidden');
