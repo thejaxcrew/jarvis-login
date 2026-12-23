@@ -632,21 +632,27 @@ alert('Success path reached - about to redirect');
             }
         });
         
-        // Optional: Pre-fill a successful Turnstile state for demo (remove in prod)
-        window.addEventListener('load', () => {
-            // Render Turnstile using the production config key
-            if (window.turnstile) {
-                window.turnstile.render('#turnstile-widget', {
-                    sitekey: "0x4AAAAAAG8zVlnrejB41fgf",
-                    theme: 'dark',
-                    callback: onTurnstileSuccess,
-                    'expired-callback': onTurnstileExpired
-                });
-            }
-            
-            console.log('%c[J.A.R.V.I.S.] Auth interface ready. Turnstile key is set to: ' + TURNSTILE_SITEKEY, 'color:#555');
+// Optional: Pre-fill a successful Turnstile state for demo (remove in prod)
+window.addEventListener('load', () => {
+    // Render Turnstile using the production config key
+    if (window.turnstile) {
+        window.turnstile.render('#turnstile-widget', {
+            sitekey: "0x4AAAAAAG8zVlnrejB41fgf",
+            theme: 'dark',
+            callback: onTurnstileSuccess,
+            'expired-callback': onTurnstileExpired
         });
-        
+    }
+    
+    // Attach login form handler
+    const loginForm = document.getElementById('login-form');
+    if (loginForm) {
+        loginForm.addEventListener('submit', handleLogin);
+    }
+    
+    console.log('%c[J.A.R.V.I.S.] Auth interface ready. Turnstile key is set to: ' + TURNSTILE_SITEKEY, 'color:#555');
+});
+            
         // Expose for console testing if needed
         // window.JARVIS_AUTH = { simulatePasskeySuccess, verifyCode };
 
